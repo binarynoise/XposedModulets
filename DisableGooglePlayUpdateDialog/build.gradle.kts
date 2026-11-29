@@ -10,3 +10,7 @@ android {
         targetSdk = 30
     }
 }
+
+dependencies {
+    implementation(projects.reflection)
+}

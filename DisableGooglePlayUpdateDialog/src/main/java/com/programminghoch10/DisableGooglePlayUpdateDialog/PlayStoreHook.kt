@@ -1,6 +1,7 @@
 package com.programminghoch10.DisableGooglePlayUpdateDialog
 
 import android.app.Activity
+import de.binarynoise.reflection.findDeclaredMethod
 import de.robv.android.xposed.IXposedHookLoadPackage
 import de.robv.android.xposed.XC_MethodHook
 import de.robv.android.xposed.XposedBridge
@@ -16,9 +17,7 @@ class PlayStoreHook : IXposedHookLoadPackage {
             "com.google.android.finsky.playcoreacquisition.PlayCoreAcquisitionActivity",
             lpparam.classLoader,
         )
-        val onCreateMethod = generateSequence(playCoreAcquisitionActivity) { it.superclass }.map { it.declaredMethods }
-            .flatMap { it.asSequence() }
-            .find { it.name == "onCreate" }
+        val onCreateMethod = playCoreAcquisitionActivity.findDeclaredMethod("onCreate")
         XposedBridge.hookMethod(
             onCreateMethod,
             object : XC_MethodHook() {
