@@ -7,7 +7,7 @@ android {
     namespace = "com.programminghoch10.AntiWakeLock"
     
     defaultConfig {
-        minSdk = 14
+        minSdk = 1
         targetSdk = 36
     }
 }
