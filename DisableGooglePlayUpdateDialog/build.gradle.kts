@@ -7,6 +7,7 @@ android {
     namespace = "com.programminghoch10.DisableGooglePlayUpdateDialog"
     
     defaultConfig {
+        minSdk = 1
         targetSdk = 36
     }
 }

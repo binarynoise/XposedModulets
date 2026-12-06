@@ -32,6 +32,7 @@ class CommonAndroidApplication : Plugin<Project> {
                 defaultConfig {
                     versionCode = getCommitCount()
                     if (targetSdk == null) targetSdk = compileSdk
+                    if (minSdk != null && minSdk!! < 14) minSdk = 14
                 }
                 
                 setupSigning(rootProject.projectDir)

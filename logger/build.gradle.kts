@@ -7,7 +7,7 @@ android {
     namespace = "de.binarynoise.logger"
     
     defaultConfig {
-        minSdk = 14
+        minSdk = 1
     }
 }
 
